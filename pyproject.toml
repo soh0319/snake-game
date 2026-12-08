@@ -1,0 +1,28 @@
+[project]
+name = "snake-game"
+version = "0.1.0"
+description = "Retro 8-bit pixel arcade Snake mini-game built with pygame-ce"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pygame-ce>=2.5.0",
+]
+
+[project.scripts]
+snake-game = "snake_game.app:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/snake_game"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
